@@ -34,7 +34,7 @@
   /* header */
   .top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-bottom:12px; border-bottom:2px solid var(--line-strong); margin-bottom:32px; color:var(--text-muted); }
   .top svg { flex:0 0 auto; color:var(--text-strong); }
-  h1.display { font-size:clamp(56px,14vw,112px); margin:0 0 16px; }
+  h1.display { font-size:clamp(52px,13vw,104px); margin:0 0 16px; }
   .sub { font:700 14px/1.3 var(--font-text); letter-spacing:.05em; text-transform:uppercase; color:var(--text); margin:0 0 40px; max-width:60ch; }
 
   /* sections: title-block style */
@@ -69,11 +69,9 @@
   .time[aria-pressed=true] { background:var(--block); color:var(--on-block); }
 
   /* the one signal: the primary button */
-  .btn { width:100%; margin-top:24px; min-height:56px; padding:0 20px; border:0; border-radius:var(--radius); background:var(--accent); color:var(--on-accent); font:900 22px/1 var(--font-display); font-stretch:75%; text-transform:uppercase; cursor:pointer; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .btn::after { content:"\2192"; font-stretch:100%; }
+  .btn { width:100%; margin-top:24px; min-height:56px; padding:0 20px; border:0; border-radius:var(--radius); background:var(--accent); color:var(--on-accent); font:900 22px/1 var(--font-display); font-stretch:75%; text-transform:uppercase; cursor:pointer; text-align:left; display:flex; align-items:center; justify-content:flex-start; gap:12px; }
   .btn:hover { filter:brightness(.95); }
   .btn:disabled { background:var(--surface); color:var(--text); opacity:1; cursor:not-allowed; }
-  .btn:disabled::after { content:""; }
   .btn.link { text-decoration:none; width:auto; display:inline-flex; padding:0 20px; margin-top:24px; }
 
   .msg { margin-top:16px; padding:10px 12px; font-size:14px; }
@@ -84,7 +82,7 @@
   /* success */
   #success { border:2px solid var(--line-strong); padding:0; }
   .done .head { padding:10px 16px; background:var(--block); color:var(--on-block); }
-  .done .inner { padding:32px 16px; }
+  .done .inner { padding:32px 24px; }
   .done h2.display { font-size:clamp(48px,12vw,96px); margin-bottom:24px; }
   .done .when { font:900 clamp(28px,6vw,44px)/.9 var(--font-display); font-stretch:75%; text-transform:uppercase; color:var(--text-strong); margin:0 0 8px; }
   .done .tzline { color:var(--text-muted); margin:0 0 24px; }
@@ -94,11 +92,11 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <span class="data">Dhivya Bharathi Chellakumar &middot; Mentor calls</span>
+    <span class="data">Dhivya Bharathi Chellakumar</span>
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5"/><path d="M14 1v26M1 14h26" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="4" fill="#F25623"/></svg>
   </div>
-  <h1 class="display" id="title"><span class="dot">.</span>Book a<br>call</h1>
-  <p class="sub" id="sub">Pick a time that works for you. Times are shown in your own timezone.</p>
+  <h1 class="display" id="title"><span class="dot">.</span>Book office hours</h1>
+  <p class="sub" id="sub">30-minute calls</p>
 
   <div id="main">
     <section class="card">
@@ -112,10 +110,10 @@
     </section>
 
     <section class="card">
-      <h2><span class="num">02</span>Your timezone</h2>
+      <h2><span class="num">02</span>Timezone</h2>
       <div class="body">
         <select id="tzsel" aria-label="Timezone"></select>
-        <input id="tz" list="tzlist" autocomplete="off" aria-label="Other timezone" style="display:none;margin-top:8px" placeholder="Type a city, e.g. London, Sydney, Lagos">
+        <input id="tz" list="tzlist" autocomplete="off" aria-label="Other timezone" style="display:none;margin-top:8px" placeholder="Type a city">
         <datalist id="tzlist"></datalist>
         <div class="hint" id="tzhint"></div>
       </div>
@@ -124,17 +122,17 @@
     <section class="card">
       <h2><span class="num">03</span>Pick a time</h2>
       <div class="body">
-        <div id="slotsArea" class="loading">Loading available times…</div>
+        <div id="slotsArea" class="loading">Loading…</div>
       </div>
     </section>
 
     <section class="card">
-      <h2><span class="num">04</span>Why do you want to meet?<span class="opt">Optional</span></h2>
+      <h2><span class="num">04</span>Anything to discuss?<span class="opt">Optional</span></h2>
       <div class="body">
-        <textarea id="notes" rows="3" maxlength="500" placeholder="e.g. stuck on a task, want feedback, a question for Dhivya"></textarea>
+        <textarea id="notes" rows="3" maxlength="500" placeholder="A question, or what you need help with"></textarea>
         <div class="hp"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
         <div id="err" class="msg err" style="display:none"></div>
-        <button class="btn" id="book" disabled>Choose a time first</button>
+        <button class="btn" id="book" disabled>Pick a time</button>
       </div>
     </section>
   </div>
@@ -201,7 +199,7 @@
 
   // ---- rendering ----
   function renderTzHint() {
-    $('tzhint').textContent = state.tz ? 'Showing times in ' + state.tz.replace(/_/g, ' ') + ' (' + offsetLabel(state.tz) + '). Only times between ' + state.studentHours[0] + ' and ' + state.studentHours[1] + ' for you are shown.' : '';
+    $('tzhint').textContent = state.tz ? state.tz.replace(/_/g, ' ') + ' \u00b7 ' + offsetLabel(state.tz) : '';
   }
 
   function renderSlots() {
@@ -209,7 +207,7 @@
     var area = $('slotsArea');
     area.className = '';
     area.innerHTML = '';
-    if (!state.slots.length) { area.className = 'empty'; area.textContent = 'No times between ' + state.studentHours[0] + ' and ' + state.studentHours[1] + ' in your timezone are open right now. Please check back later or message Dhivya.'; return; }
+    if (!state.slots.length) { area.className = 'empty'; area.textContent = 'No times open right now. Check back later.'; return; }
 
     var byDay = {}, order = [];
     state.slots.forEach(function (ms) {
@@ -249,9 +247,9 @@
   function updateBtn() {
     var b = $('book');
     if (state.busy) { b.disabled = true; b.textContent = 'Booking…'; return; }
-    if (!state.startMs) { b.disabled = true; b.textContent = 'Choose a time first'; return; }
+    if (!state.startMs) { b.disabled = true; b.textContent = 'Pick a time'; return; }
     b.disabled = false;
-    b.textContent = 'Confirm ' + fmt(state.startMs, state.tz, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + timeLabel(state.startMs, state.tz);
+    b.textContent = 'Book ' + fmt(state.startMs, state.tz, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + timeLabel(state.startMs, state.tz);
   }
 
   function showErr(t) { var e = $('err'); e.textContent = t || ''; e.style.display = t ? 'block' : 'none'; }
@@ -262,12 +260,12 @@
       .withSuccessHandler(function (r) {
         state.all = r.slots; state.slotMinutes = r.slotMinutes; if (r.studentHours) state.studentHours = r.studentHours;
         document.title = r.title || 'Book a call';
-        $('sub').textContent = 'Pick a time that works for you. Calls are ' + r.slotMinutes + ' minutes, shown in your own timezone.';
+        $('sub').textContent = r.slotMinutes + '-minute calls';
         renderSlots();
       })
       .withFailureHandler(function (e) {
         $('slotsArea').className = 'msg err';
-        $('slotsArea').textContent = 'Could not load times: ' + (e && e.message ? e.message : e);
+        $('slotsArea').textContent = 'Could not load times. ' + (e && e.message ? e.message : '');
       })
       .getSlots();
   }
@@ -332,18 +330,17 @@
       .withSuccessHandler(function (r) {
         state.busy = false;
         $('main').style.display = 'none';
-        $('sub').textContent = 'Your call is on the calendar.';
+        $('title').style.display = 'none'; $('sub').style.display = 'none';
         var s = $('success'); s.style.display = 'block'; s.innerHTML = '';
         function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt) x.textContent = txt; return x; }
-        var head = el('div', 'head label', 'Confirmed');
         var inner = el('div', 'inner');
         var big = el('h2', 'display'); var d = el('span', 'dot', '.'); big.appendChild(d); big.appendChild(document.createTextNode('Booked'));
         inner.appendChild(big);
         inner.appendChild(el('div', 'when', fmt(r.startMs, state.tz, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + timeLabel(r.startMs, state.tz)));
-        inner.appendChild(el('div', 'tzline data', state.tz.replace(/_/g, ' ') + ' \u00b7 ' + offsetLabel(state.tz) + ' \u00b7 ' + state.slotMinutes + ' min'));
-        inner.appendChild(el('p', '', 'A calendar invite has been sent to ' + email + '.'));
+        inner.appendChild(el('div', 'tzline data', state.tz.replace(/_/g, ' ') + ' \u00b7 ' + offsetLabel(state.tz)));
+        inner.appendChild(el('p', '', 'Invite sent to ' + email + '.'));
         if (r.meetLink) { var a = el('a', 'btn link', 'Join on Google Meet'); a.href = r.meetLink; a.target = '_blank'; a.rel = 'noopener'; inner.appendChild(a); }
-        s.appendChild(head); s.appendChild(inner);
+        s.appendChild(inner);
       })
       .withFailureHandler(function (e) {
         state.busy = false;
