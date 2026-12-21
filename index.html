@@ -95,7 +95,7 @@
     <span class="data">Dhivya Bharathi Chellakumar</span>
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5"/><path d="M14 1v26M1 14h26" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="4" fill="#F25623"/></svg>
   </div>
-  <h1 class="display" id="title"><span class="dot">.</span>Book office hours</h1>
+  <h1 class="display" id="title">Book office hours<span class="dot">.</span></h1>
   <p class="sub" id="sub">30-minute calls.</p>
 
   <div id="main">
@@ -334,7 +334,7 @@
         var s = $('success'); s.style.display = 'block'; s.innerHTML = '';
         function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt) x.textContent = txt; return x; }
         var inner = el('div', 'inner');
-        var big = el('h2', 'display'); var d = el('span', 'dot', '.'); big.appendChild(d); big.appendChild(document.createTextNode('Booked'));
+        var big = el('h2', 'display'); big.appendChild(document.createTextNode('Booked')); big.appendChild(el('span', 'dot', '.'));
         inner.appendChild(big);
         inner.appendChild(el('div', 'when', fmt(r.startMs, state.tz, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + timeLabel(r.startMs, state.tz)));
         inner.appendChild(el('div', 'tzline data', state.tz.replace(/_/g, ' ') + ' \u00b7 ' + offsetLabel(state.tz)));
