@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a call with Dhivya</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+  /* Personal Design System (Datum): light = Paper, dark = Ink */
+  :root {
+    --bg:#EFEADF; --surface:#DDD5C5; --text-strong:#171717; --text:#171717; --text-muted:#4D4D4D;
+    --block:#171717; --on-block:#EFEADF; --accent:#F25623; --on-accent:#171717;
+    --line:#171717; --line-strong:#171717;
+    --radius:0px;
+    --font-display:'Archivo','Arial Narrow',sans-serif; --font-text:'Archivo',system-ui,sans-serif; --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#171717; --surface:#4D4D4D; --text-strong:#F2F2EE; --text:#DEDEDE; --text-muted:#8C8C8C;
+      --block:#4D4D4D; --on-block:#F2F2EE; --line:#4D4D4D; --line-strong:#DEDEDE; --radius:4px;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 var(--font-text); }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 24px 64px; }
+
+  /* type roles */
+  .label { font:700 11px/1.3 var(--font-text); letter-spacing:.05em; text-transform:uppercase; }
+  .data { font:400 13px/1.4 var(--font-mono); letter-spacing:.06em; text-transform:uppercase; font-variant-numeric:tabular-nums; }
+  .display { font-family:var(--font-display); font-weight:900; font-stretch:75%; text-transform:uppercase; letter-spacing:-.01em; line-height:.84; color:var(--text-strong); margin:0; }
+  .dot { color:var(--accent); }
+
+  /* header */
+  .top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-bottom:12px; border-bottom:2px solid var(--line-strong); margin-bottom:32px; color:var(--text-muted); }
+  .top svg { flex:0 0 auto; color:var(--text-strong); }
+  h1.display { font-size:clamp(56px,14vw,112px); margin:0 0 16px; }
+  .sub { font:700 14px/1.3 var(--font-text); letter-spacing:.05em; text-transform:uppercase; color:var(--text); margin:0 0 40px; max-width:60ch; }
+
+  /* sections: title-block style */
+  .card { border:2px solid var(--line-strong); padding:0; margin-bottom:24px; background:transparent; }
+  .card h2 { display:flex; align-items:center; gap:12px; margin:0; padding:10px 16px; background:var(--block); color:var(--on-block); font:700 11px/1.3 var(--font-text); letter-spacing:.05em; text-transform:uppercase; }
+  .card h2 .num { font:400 13px/1 var(--font-mono); letter-spacing:.06em; padding-right:12px; border-right:1px solid currentColor; }
+  .card h2 .opt { margin-left:auto; opacity:.75; font-weight:400; }
+  .body { padding:20px 16px; }
+
+  label { display:block; margin:16px 0 6px; font:700 11px/1.3 var(--font-text); letter-spacing:.05em; text-transform:uppercase; color:var(--text); }
+  .row label, .body > label:first-child { margin-top:0; }
+  input, select, textarea { width:100%; padding:12px; min-height:48px; border:2px solid var(--line-strong); border-radius:var(--radius); font:400 15px/1.4 var(--font-text); background:transparent; color:var(--text-strong); }
+  textarea { min-height:96px; resize:vertical; }
+  input::placeholder, textarea::placeholder { color:var(--text-muted); }
+  select { appearance:none; background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%); background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px; background-size:6px 6px; background-repeat:no-repeat; padding-right:40px; }
+  select option { background:var(--bg); color:var(--text); }
+  input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible { outline:3px solid var(--line-strong); outline-offset:3px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:560px){ .row{grid-template-columns:1fr;} .wrap{padding:32px 16px 48px;} }
+  .hint { color:var(--text-muted); margin-top:10px; font:400 12px/1.5 var(--font-mono); letter-spacing:.04em; text-transform:uppercase; }
+
+  /* days + times */
+  .days { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; }
+  .day { flex:0 0 auto; min-width:84px; padding:8px 12px; border:2px solid var(--line-strong); background:transparent; border-radius:var(--radius); cursor:pointer; text-align:left; color:var(--text-strong); font:900 22px/1 var(--font-display); font-stretch:75%; text-transform:uppercase; }
+  .day small { display:block; margin-bottom:6px; font:700 11px/1.3 var(--font-text); font-stretch:100%; letter-spacing:.05em; color:var(--text-muted); }
+  .day:hover { background:var(--surface); }
+  .day[aria-pressed=true] { background:var(--block); color:var(--on-block); }
+  .day[aria-pressed=true] small { color:var(--on-block); opacity:.8; }
+  .times { display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:8px; margin-top:12px; }
+  .time { padding:10px 6px; min-height:44px; border:2px solid var(--line-strong); color:var(--text-strong); background:transparent; border-radius:var(--radius); cursor:pointer; font:500 14px/1 var(--font-mono); letter-spacing:.06em; font-variant-numeric:tabular-nums; }
+  .time:hover { background:var(--surface); }
+  .time[aria-pressed=true] { background:var(--block); color:var(--on-block); }
+
+  /* the one signal: the primary button */
+  .btn { width:100%; margin-top:24px; min-height:56px; padding:0 20px; border:0; border-radius:var(--radius); background:var(--accent); color:var(--on-accent); font:900 22px/1 var(--font-display); font-stretch:75%; text-transform:uppercase; cursor:pointer; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .btn::after { content:"\2192"; font-stretch:100%; }
+  .btn:hover { filter:brightness(.95); }
+  .btn:disabled { background:var(--surface); color:var(--text); opacity:1; cursor:not-allowed; }
+  .btn:disabled::after { content:""; }
+  .btn.link { text-decoration:none; width:auto; display:inline-flex; padding:0 20px; margin-top:24px; }
+
+  .msg { margin-top:16px; padding:10px 12px; font-size:14px; }
+  .msg.err { background:var(--accent); color:var(--on-accent); font-weight:700; }
+  .empty, .loading { color:var(--text-muted); padding:4px 0; font:400 12px/1.5 var(--font-mono); letter-spacing:.04em; text-transform:uppercase; }
+  .hp { position:absolute; left:-9999px; height:0; overflow:hidden; }
+
+  /* success */
+  #success { border:2px solid var(--line-strong); padding:0; }
+  .done .head { padding:10px 16px; background:var(--block); color:var(--on-block); }
+  .done .inner { padding:32px 16px; }
+  .done h2.display { font-size:clamp(48px,12vw,96px); margin-bottom:24px; }
+  .done .when { font:900 clamp(28px,6vw,44px)/.9 var(--font-display); font-stretch:75%; text-transform:uppercase; color:var(--text-strong); margin:0 0 8px; }
+  .done .tzline { color:var(--text-muted); margin:0 0 24px; }
+  .done p { margin:0; max-width:60ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="data">Dhivya Bharathi Chellakumar &middot; Mentor calls</span>
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5"/><path d="M14 1v26M1 14h26" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="4" fill="#F25623"/></svg>
+  </div>
+  <h1 class="display" id="title"><span class="dot">.</span>Book a<br>call</h1>
+  <p class="sub" id="sub">Pick a time that works for you. Times are shown in your own timezone.</p>
+
+  <div id="main">
+    <section class="card">
+      <h2><span class="num">01</span>About you</h2>
+      <div class="body">
+        <div class="row">
+          <div><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="80"></div>
+          <div><label for="email">Your email</label><input id="email" type="email" autocomplete="email" maxlength="120"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">02</span>Your timezone</h2>
+      <div class="body">
+        <select id="tzsel" aria-label="Timezone"></select>
+        <input id="tz" list="tzlist" autocomplete="off" aria-label="Other timezone" style="display:none;margin-top:8px" placeholder="Type a city, e.g. London, Sydney, Lagos">
+        <datalist id="tzlist"></datalist>
+        <div class="hint" id="tzhint"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">03</span>Pick a time</h2>
+      <div class="body">
+        <div id="slotsArea" class="loading">Loading available times…</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">04</span>Why do you want to meet?<span class="opt">Optional</span></h2>
+      <div class="body">
+        <textarea id="notes" rows="3" maxlength="500" placeholder="e.g. stuck on a task, want feedback, a question for Dhivya"></textarea>
+        <div class="hp"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
+        <div id="err" class="msg err" style="display:none"></div>
+        <button class="btn" id="book" disabled>Choose a time first</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="success" class="done" style="display:none"></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { all: [], studentHours: ['07:00','21:30'], slots: [], slotMinutes: 30, tz: '', day: '', startMs: null, busy: false };
+
+  // ---- booking API (your Apps Script web app) ----
+  var API_URL = 'https://script.google.com/macros/s/AKfycbzfN8VggPeI2G_-zpDifSBel3aNBtL8_k1oSRjJq0tWrHeFMFHx7KMH7_qEUkzdpgFGxw/exec';
+  function api() {
+    var ok = function () {}, bad = function () {};
+    function call(method, payload) {
+      var opts = { method: method, credentials: 'omit' };
+      var url = API_URL;
+      if (method === 'GET') url += '?action=slots&t=' + Date.now();
+      else { opts.headers = { 'Content-Type': 'text/plain;charset=utf-8' }; opts.body = JSON.stringify(payload); }
+      fetch(url, opts)
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ok) ok(j.data); else bad({ message: (j && j.error) || 'Something went wrong.' }); })
+        .catch(function () { bad({ message: 'Could not reach the booking service. Check your connection and try again.' }); });
+    }
+    var o = {
+      withSuccessHandler: function (f) { ok = f; return o; },
+      withFailureHandler: function (f) { bad = f; return o; },
+      getSlots: function () { call('GET'); },
+      bookSlot: function (p) { p.action = 'book'; call('POST', p); }
+    };
+    return o;
+  }
+
+  // ---- timezone helpers (all display uses the visitor's chosen zone) ----
+  function zones() {
+    try { if (Intl.supportedValuesOf) return Intl.supportedValuesOf('timeZone'); } catch (e) {}
+    return ['UTC','Asia/Kolkata','Europe/London','America/New_York','America/Chicago','America/Los_Angeles','Asia/Dubai','Asia/Singapore','Australia/Sydney','Africa/Lagos','Asia/Karachi','Asia/Dhaka'];
+  }
+  function validTz(z) { try { new Intl.DateTimeFormat('en', { timeZone: z }); return true; } catch (e) { return false; } }
+  function fmt(ms, tz, opts) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: tz }, opts)).format(new Date(ms)); }
+  function dayKey(ms, tz) {
+    var p = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+    return p; // yyyy-mm-dd
+  }
+  function offsetLabel(tz) {
+    try {
+      var parts = new Intl.DateTimeFormat('en', { timeZone: tz, timeZoneName: 'shortOffset' }).formatToParts(new Date());
+      return parts.filter(function (x) { return x.type === 'timeZoneName'; })[0].value;
+    } catch (e) { return ''; }
+  }
+  function mins(hhmm) { var p = hhmm.split(':'); return +p[0] * 60 + +p[1]; }
+  function localMins(ms, tz) {
+    var p = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(ms)), h = 0, m = 0;
+    p.forEach(function (x) { if (x.type === 'hour') h = +x.value; if (x.type === 'minute') m = +x.value; });
+    return h * 60 + m;
+  }
+  function applyFilter() {
+    var lo = mins(state.studentHours[0]), hi = mins(state.studentHours[1]);
+    state.slots = state.all.filter(function (ms) { var l = localMins(ms, state.tz); return l >= lo && l + state.slotMinutes <= hi; });
+  }
+  function timeLabel(ms, tz) { return fmt(ms, tz, { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase(); }
+
+  // ---- rendering ----
+  function renderTzHint() {
+    $('tzhint').textContent = state.tz ? 'Showing times in ' + state.tz.replace(/_/g, ' ') + ' (' + offsetLabel(state.tz) + '). Only times between ' + state.studentHours[0] + ' and ' + state.studentHours[1] + ' for you are shown.' : '';
+  }
+
+  function renderSlots() {
+    applyFilter();
+    var area = $('slotsArea');
+    area.className = '';
+    area.innerHTML = '';
+    if (!state.slots.length) { area.className = 'empty'; area.textContent = 'No times between ' + state.studentHours[0] + ' and ' + state.studentHours[1] + ' in your timezone are open right now. Please check back later or message Dhivya.'; return; }
+
+    var byDay = {}, order = [];
+    state.slots.forEach(function (ms) {
+      var k = dayKey(ms, state.tz);
+      if (!byDay[k]) { byDay[k] = []; order.push(k); }
+      byDay[k].push(ms);
+    });
+    if (!byDay[state.day]) state.day = order[0];
+
+    var days = document.createElement('div'); days.className = 'days';
+    order.forEach(function (k) {
+      var first = byDay[k][0];
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'day';
+      b.setAttribute('aria-pressed', k === state.day ? 'true' : 'false');
+      b.innerHTML = '<small></small><span></span>';
+      b.firstChild.textContent = fmt(first, state.tz, { weekday: 'short' });
+      b.lastChild.textContent = fmt(first, state.tz, { day: 'numeric', month: 'short' });
+      b.onclick = function () { state.day = k; renderSlots(); };
+      days.appendChild(b);
+    });
+    area.appendChild(days);
+
+    var times = document.createElement('div'); times.className = 'times';
+    byDay[state.day].forEach(function (ms) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'time';
+      b.textContent = timeLabel(ms, state.tz);
+      b.setAttribute('aria-pressed', ms === state.startMs ? 'true' : 'false');
+      b.onclick = function () { state.startMs = ms; renderSlots(); updateBtn(); };
+      times.appendChild(b);
+    });
+    area.appendChild(times);
+
+    if (state.startMs && state.slots.indexOf(state.startMs) < 0) state.startMs = null;
+    updateBtn();
+  }
+
+  function updateBtn() {
+    var b = $('book');
+    if (state.busy) { b.disabled = true; b.textContent = 'Booking…'; return; }
+    if (!state.startMs) { b.disabled = true; b.textContent = 'Choose a time first'; return; }
+    b.disabled = false;
+    b.textContent = 'Confirm ' + fmt(state.startMs, state.tz, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + timeLabel(state.startMs, state.tz);
+  }
+
+  function showErr(t) { var e = $('err'); e.textContent = t || ''; e.style.display = t ? 'block' : 'none'; }
+
+  // ---- load ----
+  function load() {
+    api()
+      .withSuccessHandler(function (r) {
+        state.all = r.slots; state.slotMinutes = r.slotMinutes; if (r.studentHours) state.studentHours = r.studentHours;
+        document.title = r.title || 'Book a call';
+        $('sub').textContent = 'Pick a time that works for you. Calls are ' + r.slotMinutes + ' minutes, shown in your own timezone.';
+        renderSlots();
+      })
+      .withFailureHandler(function (e) {
+        $('slotsArea').className = 'msg err';
+        $('slotsArea').textContent = 'Could not load times: ' + (e && e.message ? e.message : e);
+      })
+      .getSlots();
+  }
+
+  // ---- timezone input ----
+  var PRESETS = [
+    ['India (IST, UTC+5:30)', 'Asia/Kolkata'],
+    ['UAE / Dubai (GST, UTC+4)', 'Asia/Dubai'],
+    ['Singapore (SGT, UTC+8)', 'Asia/Singapore'],
+    ['Hong Kong (HKT, UTC+8)', 'Asia/Hong_Kong'],
+    ['Dallas, Texas (CST, UTC-6)', 'America/Chicago'],
+    ['New Jersey / New York (EST, UTC-5)', 'America/New_York']
+  ];
+  var list = zones();
+  var dl = $('tzlist');
+  list.forEach(function (z) { var o = document.createElement('option'); o.value = z; dl.appendChild(o); });
+  var sel = $('tzsel');
+  PRESETS.forEach(function (p) { var o = document.createElement('option'); o.value = p[1]; o.textContent = p[0]; sel.appendChild(o); });
+  var other = document.createElement('option'); other.value = '__other'; other.textContent = 'Other timezone…'; sel.appendChild(other);
+
+  function setTz(z, fromOther) {
+    state.tz = z; state.day = '';
+    var isPreset = PRESETS.some(function (p) { return p[1] === z; });
+    sel.value = isPreset ? z : '__other';
+    $('tz').style.display = isPreset ? 'none' : 'block';
+    if (!isPreset) $('tz').value = z;
+    renderTzHint();
+    if (state.slots.length) renderSlots();
+  }
+
+  var detected = 'UTC';
+  try { detected = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
+  // Common aliases so e.g. a browser reporting Asia/Calcutta still lands on India
+  var alias = { 'Asia/Calcutta': 'Asia/Kolkata', 'America/Dallas': 'America/Chicago', 'America/Detroit': 'America/New_York', 'Asia/Dubai': 'Asia/Dubai' };
+  detected = alias[detected] || detected;
+  setTz(validTz(detected) ? detected : 'Asia/Kolkata');
+
+  sel.addEventListener('change', function () {
+    if (this.value === '__other') {
+      $('tz').style.display = 'block'; $('tz').value = ''; $('tz').focus();
+    } else { setTz(this.value); }
+  });
+
+  $('tz').addEventListener('change', function () {
+    var v = this.value.trim().replace(/ /g, '_');
+    var match = list.filter(function (z) { return z.toLowerCase() === v.toLowerCase(); })[0]
+      || list.filter(function (z) { return z.toLowerCase().split('/').pop() === v.toLowerCase(); })[0]; // "London" -> Europe/London
+    if (match || (v && validTz(v))) setTz(match || v);
+    else this.value = state.tz;
+  });
+  $('tz').addEventListener('focus', function () { this.select(); });
+
+  // ---- booking ----
+  $('book').addEventListener('click', function () {
+    showErr('');
+    var name = $('name').value.trim(), email = $('email').value.trim();
+    if (!name) return showErr('Please enter your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showErr('Please enter a valid email so the invite reaches you.');
+    state.busy = true; updateBtn();
+    var chosen = state.startMs;
+    api()
+      .withSuccessHandler(function (r) {
+        state.busy = false;
+        $('main').style.display = 'none';
+        $('sub').textContent = 'Your call is on the calendar.';
+        var s = $('success'); s.style.display = 'block'; s.innerHTML = '';
+        function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt) x.textContent = txt; return x; }
+        var head = el('div', 'head label', 'Confirmed');
+        var inner = el('div', 'inner');
+        var big = el('h2', 'display'); var d = el('span', 'dot', '.'); big.appendChild(d); big.appendChild(document.createTextNode('Booked'));
+        inner.appendChild(big);
+        inner.appendChild(el('div', 'when', fmt(r.startMs, state.tz, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + timeLabel(r.startMs, state.tz)));
+        inner.appendChild(el('div', 'tzline data', state.tz.replace(/_/g, ' ') + ' \u00b7 ' + offsetLabel(state.tz) + ' \u00b7 ' + state.slotMinutes + ' min'));
+        inner.appendChild(el('p', '', 'A calendar invite has been sent to ' + email + '.'));
+        if (r.meetLink) { var a = el('a', 'btn link', 'Join on Google Meet'); a.href = r.meetLink; a.target = '_blank'; a.rel = 'noopener'; inner.appendChild(a); }
+        s.appendChild(head); s.appendChild(inner);
+      })
+      .withFailureHandler(function (e) {
+        state.busy = false;
+        var m = (e && e.message) || String(e);
+        if (m.indexOf('SLOT_TAKEN') >= 0) {
+          showErr('Sorry, that time was just taken. Please pick another.');
+          state.startMs = null; load();
+        } else { showErr(m.replace(/^Error:\s*/, '')); }
+        updateBtn();
+      })
+      .bookSlot({ name: name, email: email, why: $('notes').value, tz: state.tz, startMs: chosen, website: $('website').value });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
