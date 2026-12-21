@@ -96,7 +96,7 @@
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5"/><path d="M14 1v26M1 14h26" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="4" fill="#F25623"/></svg>
   </div>
   <h1 class="display" id="title"><span class="dot">.</span>Book office hours</h1>
-  <p class="sub" id="sub">30-minute calls</p>
+  <p class="sub" id="sub">30-minute calls.</p>
 
   <div id="main">
     <section class="card">
@@ -113,7 +113,7 @@
       <h2><span class="num">02</span>Timezone</h2>
       <div class="body">
         <select id="tzsel" aria-label="Timezone"></select>
-        <input id="tz" list="tzlist" autocomplete="off" aria-label="Other timezone" style="display:none;margin-top:8px" placeholder="Type a city">
+        <input id="tz" list="tzlist" autocomplete="off" aria-label="Other timezone" style="display:none;margin-top:8px" placeholder="Type a city.">
         <datalist id="tzlist"></datalist>
         <div class="hint" id="tzhint"></div>
       </div>
@@ -129,7 +129,7 @@
     <section class="card">
       <h2><span class="num">04</span>Anything to discuss?<span class="opt">Optional</span></h2>
       <div class="body">
-        <textarea id="notes" rows="3" maxlength="500" placeholder="A question, or what you need help with"></textarea>
+        <textarea id="notes" rows="3" maxlength="500" placeholder="A question, or what you need help with."></textarea>
         <div class="hp"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
         <div id="err" class="msg err" style="display:none"></div>
         <button class="btn" id="book" disabled>Pick a time</button>
@@ -260,7 +260,7 @@
       .withSuccessHandler(function (r) {
         state.all = r.slots; state.slotMinutes = r.slotMinutes; if (r.studentHours) state.studentHours = r.studentHours;
         document.title = r.title || 'Book a call';
-        $('sub').textContent = r.slotMinutes + '-minute calls';
+        $('sub').textContent = r.slotMinutes + '-minute calls.';
         renderSlots();
       })
       .withFailureHandler(function (e) {
